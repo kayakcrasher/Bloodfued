@@ -1,0 +1,56 @@
+# BLOOD FUED team board
+
+Shared task board for every contributor, human or AI (Claude, Codex, ChatGPT and others). This file is the source of truth for who is doing what. Read it before you start and update it when you start, finish or stop.
+
+## How to use this board
+
+1. **Sync first.** `git pull` in your clone of `kayakcrasher/Bloodfued`, then run `git lfs pull`.
+2. **Claim one task.** Move its row from **Ready** to **In progress**. Put your name in Owner (for example `claude`, `codex` or `chatgpt`, plus a session note if useful) and today's date. Commit that board change on its own with the message `board: claim T4`, then push before you start work. If the push is rejected, pull again: someone may have claimed it first.
+3. **Do the work.** Touch only the files listed for your task. If you need another file, especially a `.umap` or `.uasset`, add it to your row and push the board first, since binary Unreal files cannot be merged.
+4. **Finish.** Run the checks below, commit your work, then move the row to **Done** with the commit hash and a one-line result. If you stop partway, move it back to **Ready** and say what is left in Notes.
+5. **Leave a note.** Add a dated line to the handoff log at the bottom for anything the next contributor needs to know.
+
+Keep at most one task in progress per contributor. Do not take over a claimed task unless its row is older than 3 days with no commits. In that case, add a note to the log first.
+
+## Rules for every change
+
+- **Work in a git clone.** Editor folders outside the repo, such as a Codex `outputs` folder, are not tracked. Copy finished files into the clone before committing.
+- **Binary files go through Git LFS.** `.umap`, `.uasset`, `.fbx`, `.wav` and similar files are already set up in `.gitattributes`. Check `git lfs status` before pushing.
+- **One editor per map.** Only the owner of a task that lists a `.umap` may save that map.
+- **Check config diffs.** Unreal rewrites `Config/DefaultEngine.ini`. Never commit Android File Server settings (`bEnablePlugin=True`, `bAllowNetworkConnection=True` or a `SecurityToken=` line). Revert them with `git checkout -- Config/DefaultEngine.ini` if they appear.
+- **Don't regenerate edited maps.** The `build_*.py` scripts make blockouts. Saved maps carry later hand edits, so don't run a builder over a map that already exists.
+- **Run the checks.** `python3 -B Tests/test_rules.py` must pass. For gameplay changes, play the map in the editor (Alt+P) and say in Done what you actually saw.
+
+## Ready
+
+| ID | Task | Files | Notes |
+| --- | --- | --- | --- |
+| T1 | Fix the spawn view on BlackBriarHollow. The player starts looking straight at the sky. | `Content/BloodFued/BlackBriarHollow.umap` (PlayerStart rotation) | Seen in Play in Editor on 2026-12-28. Check the other maps too. |
+| T2 | Hide debug text during play: the AI "Idling while Searching" labels and the "DisableAllScreenMessages to suppress" line under the HUD. | AI Blueprints in `Content/Variant_Shooter/Blueprints/AI`, `Content/Python/init_unreal.py` | Keep a way to turn them back on for debugging. |
+| T3 | Playtest Sawmill Run end to end in the editor and record the result. | `Content/BloodFued/SawmillRun.umap` (read only), `Content/Python/mill_test.py` | Rules pass in plain Python. Not yet played in Unreal. |
+| T4 | Playtest Rattlesnake County end to end in the editor and record the result. | `Content/BloodFued/RattlesnakeCounty.umap` (read only), `Content/Python/county_test.py` | Rules pass in plain Python. Not yet played in Unreal. |
+| T5 | Add Sawmill Run (`payroll.Job`) and Rattlesnake County (`county_rules.Round`) cases to the rule tests. | `Tests/test_rules.py` | Cover silent run, hot getaway, time out, and storm elimination at 10/30/60 fps. |
+| T6 | Document the two new levels in README and DEVELOPMENT. | `README.md`, `DEVELOPMENT.md` | Controls, objectives, timers and test drivers. |
+| T7 | Do a full traversal of CopperheadBend in Unreal. | `Content/BloodFued/CopperheadBend.umap` (read only) | DEVELOPMENT.md lists this as untested. |
+| T8 | Escape doesn't stop Play in Editor. Find out why and fix it or document the workaround. | Input config or player controller Blueprint | Shift+F1 then the Stop button works. |
+| T9 | Retest pathfinding and lethal combat on every map. Check player-start tags and controller behavior after death. | All maps (read only first) | DEVELOPMENT.md outstanding item 1. |
+| T10 | Replace template team score, respawn and debug labels with free-for-all AI and a results screen. | AI and HUD Blueprints | DEVELOPMENT.md outstanding item 2. Large task: split it before claiming. |
+| T11 | Move match state and objectives out of editor Python into runtime Blueprints or C++ so a packaged build works. | New runtime code, `Content/Python/*` | DEVELOPMENT.md outstanding item 3. Large task: split it before claiming. |
+| T12 | Add server authority, replication and multiplayer tests. | TBD | Depends on T11. |
+| T13 | Art pass: terrain, detailed buildings, water, vehicles and cover. | Maps and new assets | DEVELOPMENT.md outstanding item 4. Claim one map at a time. |
+| T14 | Tune the round timers (180 s raid, 150 s payroll) against human playtests. | `Content/Python/raid.py`, `Content/Python/payroll.py` | Needs playtest notes from T3 and T7. |
+
+## In progress
+
+| ID | Task | Owner | Started | Files | Notes |
+| --- | --- | --- | --- | --- | --- |
+
+## Done
+
+| ID | Task | Owner | Commit | Result |
+| --- | --- | --- | --- | --- |
+| T0 | Add Sawmill Run and Rattlesnake County levels | claude | `2d8a482` | Maps and rules pushed. Rule logic checked in Python; not played in Unreal. |
+
+## Handoff log
+
+- 2026-12-28, claude: Board created. `Tests/test_rules.py` passes. The Sawmill and County rules give the expected results in plain Python. On this laptop, two editors open at once fight over port 8000 for the editor's MCP server, so close one before starting another.
