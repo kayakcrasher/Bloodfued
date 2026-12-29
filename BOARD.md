@@ -25,7 +25,6 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 
 | ID | Task | Files | Notes |
 | --- | --- | --- | --- |
-| T2 | Hide debug text during play: the AI "Idling while Searching" labels and the "DisableAllScreenMessages to suppress" line under the HUD. | AI Blueprints in `Content/Variant_Shooter/Blueprints/AI`, `Content/Python/init_unreal.py` | Keep a way to turn them back on for debugging. |
 | T6 | Document the two new levels in README and DEVELOPMENT. | `README.md`, `DEVELOPMENT.md` | Controls, objectives, timers and test drivers. |
 | T7 | Do a full traversal of CopperheadBend in Unreal. | `Content/BloodFued/CopperheadBend.umap` (read only) | DEVELOPMENT.md lists this as untested. |
 | T8 | Escape doesn't stop Play in Editor. Find out why and fix it or document the workaround. | Input config or player controller Blueprint | Shift+F1 then the Stop button works. |
@@ -40,6 +39,7 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 
 | ID | Task | Owner | Started | Files | Notes |
 | --- | --- | --- | --- | --- | --- |
+| T2 | Hide debug text during play: AI "Idling/Searching" labels and the "DisableAllScreenMessages to suppress" line. | claude | 2026-12-29 | `Content/Variant_Shooter/Blueprints/AI/ST_Shooter.uasset`, new `Content/BloodFued/UI/WBP_BloodFuedHUD.uasset`, `Content/Python/init_unreal.py`, `sawmill.py`, `county.py`, new `Content/Python/hud.py` | AI labels come from Debug Text tasks in ST_Shooter. The hint is drawn under any print_string message, so the HUD moves to a widget. |
 
 ## Done
 
