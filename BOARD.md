@@ -42,12 +42,12 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 
 | ID | Task | Owner | Started | Files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| T1 | Fix the spawn view on BlackBriarHollow. The player starts looking straight at the sky. | claude | 2026-12-28 | `Content/BloodFued/BlackBriarHollow.umap` (PlayerStart rotation) | Will check the other maps and add them here before saving them. |
 
 ## Done
 
 | ID | Task | Owner | Commit | Result |
 | --- | --- | --- | --- | --- |
+| T1 | Fix the spawn view on BlackBriarHollow | claude | no change | Not a map bug. PlayerStart_0 is at (-3910, 0, 110) with pitch 0 and yaw 0, and Play starts level, facing the village. The sky view came from the mouse jumping from the Play button when the game grabbed the cursor. |
 | T5 | Add Sawmill Run and Rattlesnake County rule tests | claude | `cf7cd03` | Silent run, hot getaway, both time-outs, safe-hold reset, storm radius, storm deaths and HP carry-over pass at 10/30/60 fps. |
 | T0 | Add Sawmill Run and Rattlesnake County levels | claude | `2d8a482` | Maps and rules pushed. Rule logic checked in Python; not played in Unreal. |
 
@@ -55,3 +55,4 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 
 - 2026-12-28, claude: Board created. `Tests/test_rules.py` passes. The Sawmill and County rules give the expected results in plain Python. On this laptop, two editors open at once fight over port 8000 for the editor's MCP server, so close one before starting another.
 - 2026-12-28, claude: T5 done. Two Rattlesnake County behaviors to know about: `Round` declares LAST ONE STANDING on the first frame if the player is the only contestant, and if the player and the last bot die in the same frame the result is ELIMINATED. Both are fine while `county.py` spawns bots, but keep them in mind for T10.
+- 2026-12-28, claude: T1 closed with no change. Tips for agents driving the editor with synthetic input: park the mouse in the viewport before pressing Play, or the first mouse delta flips the camera. Pasting into the console box needs clipboard access. The quickest way to run editor Python is to drop a module into `Content/Python` and type `py import <module>` in the console, then delete the module.
