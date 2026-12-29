@@ -43,14 +43,15 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 
 | ID | Task | Owner | Started | Files | Notes |
 | --- | --- | --- | --- | --- | --- |
-| T5 | Add Sawmill Run (`payroll.Job`) and Rattlesnake County (`county_rules.Round`) cases to the rule tests. | claude | 2026-12-28 | `Tests/test_rules.py` | Cover silent run, hot getaway, time out, and storm elimination at 10/30/60 fps. |
 
 ## Done
 
 | ID | Task | Owner | Commit | Result |
 | --- | --- | --- | --- | --- |
+| T5 | Add Sawmill Run and Rattlesnake County rule tests | claude | see log | Silent run, hot getaway, both time-outs, safe-hold reset, storm radius, storm deaths and HP carry-over pass at 10/30/60 fps. |
 | T0 | Add Sawmill Run and Rattlesnake County levels | claude | `2d8a482` | Maps and rules pushed. Rule logic checked in Python; not played in Unreal. |
 
 ## Handoff log
 
 - 2026-12-28, claude: Board created. `Tests/test_rules.py` passes. The Sawmill and County rules give the expected results in plain Python. On this laptop, two editors open at once fight over port 8000 for the editor's MCP server, so close one before starting another.
+- 2026-12-28, claude: T5 done. Two Rattlesnake County behaviors to know about: `Round` declares LAST ONE STANDING on the first frame if the player is the only contestant, and if the player and the last bot die in the same frame the result is ELIMINATED. Both are fine while `county.py` spawns bots, but keep them in mind for T10.
