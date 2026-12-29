@@ -1,5 +1,6 @@
 import unreal as u
 import traceback
+import hud
 from math import cos,sin,tau,hypot
 from county_rules import Round,site
 G=u.GameplayStatics
@@ -41,7 +42,7 @@ def play():
             u.log('COUNTY '+game.result+' t='+str(round(game.t,1)))
             G.set_game_paused(w,True)
     if game.result:
-        S.print_string(w,game.result+'  /  Esc to exit',True,False,gold,2,'County')
+        hud.show(w,game.result+'  /  Esc to exit',gold,2,'County')
         return
     x,y=pos['you']
     dist=hypot(x,y)
@@ -49,7 +50,7 @@ def play():
     msg='MOVE IN' if outside else 'SAFE'
     if game.t<45:msg=f'Closes in {45-int(game.t)}s'
     if 125<=game.t<140 and not outside:msg=f'Final in {140-int(game.t)}s'
-    S.print_string(w,f'{site(x,y)}  |  {game.alive} alive  |  {msg}  |  Ring {game.radius/100:.0f} m  |  Storm HP {game.hp["you"]:.0f}',True,False,red if outside else gold,.5,'County')
+    hud.show(w,f'{site(x,y)}  |  {game.alive} alive  |  {msg}  |  Ring {game.radius/100:.0f} m  |  Storm HP {game.hp["you"]:.0f}',red if outside else gold,.5,'County')
     # Refresh the ring at 10 Hz while keeping movement and damage per frame.
     if now>=state.get('next_ring',0):
         state['next_ring']=now+.1

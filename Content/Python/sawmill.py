@@ -1,6 +1,7 @@
 import unreal as u
 from payroll import Job,PANEL,SAFE,TRUCK
 import traceback
+import hud
 job=None
 last=None
 def run(dt):
@@ -19,7 +20,7 @@ def run(dt):
     gold=u.LinearColor(1,.7,.09,1)
     blue=u.LinearColor(.03,.65,1,1)
     green=u.LinearColor(.2,1,.24,1)
-    u.SystemLibrary.print_string(w,'SAWMILL  /  '+msg,True,False,gold,.5,'Payroll')
+    hud.show(w,'SAWMILL  /  '+msg,gold,.5,'Payroll')
     def beacon(pt,c):
         x,y=pt
         u.SystemLibrary.draw_debug_line(w,u.Vector(x,y,125),u.Vector(x,y,820),c,0,10)
