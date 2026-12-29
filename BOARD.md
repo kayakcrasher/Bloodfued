@@ -25,7 +25,6 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 
 | ID | Task | Files | Notes |
 | --- | --- | --- | --- |
-| T1 | Fix the spawn view on BlackBriarHollow. The player starts looking straight at the sky. | `Content/BloodFued/BlackBriarHollow.umap` (PlayerStart rotation) | Seen in Play in Editor on 2026-12-28. Check the other maps too. |
 | T2 | Hide debug text during play: the AI "Idling while Searching" labels and the "DisableAllScreenMessages to suppress" line under the HUD. | AI Blueprints in `Content/Variant_Shooter/Blueprints/AI`, `Content/Python/init_unreal.py` | Keep a way to turn them back on for debugging. |
 | T3 | Playtest Sawmill Run end to end in the editor and record the result. | `Content/BloodFued/SawmillRun.umap` (read only), `Content/Python/mill_test.py` | Rules pass in plain Python. Not yet played in Unreal. |
 | T4 | Playtest Rattlesnake County end to end in the editor and record the result. | `Content/BloodFued/RattlesnakeCounty.umap` (read only), `Content/Python/county_test.py` | Rules pass in plain Python. Not yet played in Unreal. |
@@ -43,12 +42,13 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 
 | ID | Task | Owner | Started | Files | Notes |
 | --- | --- | --- | --- | --- | --- |
+| T1 | Fix the spawn view on BlackBriarHollow. The player starts looking straight at the sky. | claude | 2026-12-28 | `Content/BloodFued/BlackBriarHollow.umap` (PlayerStart rotation) | Will check the other maps and add them here before saving them. |
 
 ## Done
 
 | ID | Task | Owner | Commit | Result |
 | --- | --- | --- | --- | --- |
-| T5 | Add Sawmill Run and Rattlesnake County rule tests | claude | see log | Silent run, hot getaway, both time-outs, safe-hold reset, storm radius, storm deaths and HP carry-over pass at 10/30/60 fps. |
+| T5 | Add Sawmill Run and Rattlesnake County rule tests | claude | `cf7cd03` | Silent run, hot getaway, both time-outs, safe-hold reset, storm radius, storm deaths and HP carry-over pass at 10/30/60 fps. |
 | T0 | Add Sawmill Run and Rattlesnake County levels | claude | `2d8a482` | Maps and rules pushed. Rule logic checked in Python; not played in Unreal. |
 
 ## Handoff log
