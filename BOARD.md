@@ -29,7 +29,6 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 | T2 | Hide debug text during play: the AI "Idling while Searching" labels and the "DisableAllScreenMessages to suppress" line under the HUD. | AI Blueprints in `Content/Variant_Shooter/Blueprints/AI`, `Content/Python/init_unreal.py` | Keep a way to turn them back on for debugging. |
 | T3 | Playtest Sawmill Run end to end in the editor and record the result. | `Content/BloodFued/SawmillRun.umap` (read only), `Content/Python/mill_test.py` | Rules pass in plain Python. Not yet played in Unreal. |
 | T4 | Playtest Rattlesnake County end to end in the editor and record the result. | `Content/BloodFued/RattlesnakeCounty.umap` (read only), `Content/Python/county_test.py` | Rules pass in plain Python. Not yet played in Unreal. |
-| T5 | Add Sawmill Run (`payroll.Job`) and Rattlesnake County (`county_rules.Round`) cases to the rule tests. | `Tests/test_rules.py` | Cover silent run, hot getaway, time out, and storm elimination at 10/30/60 fps. |
 | T6 | Document the two new levels in README and DEVELOPMENT. | `README.md`, `DEVELOPMENT.md` | Controls, objectives, timers and test drivers. |
 | T7 | Do a full traversal of CopperheadBend in Unreal. | `Content/BloodFued/CopperheadBend.umap` (read only) | DEVELOPMENT.md lists this as untested. |
 | T8 | Escape doesn't stop Play in Editor. Find out why and fix it or document the workaround. | Input config or player controller Blueprint | Shift+F1 then the Stop button works. |
@@ -44,6 +43,7 @@ Keep at most one task in progress per contributor. Do not take over a claimed ta
 
 | ID | Task | Owner | Started | Files | Notes |
 | --- | --- | --- | --- | --- | --- |
+| T5 | Add Sawmill Run (`payroll.Job`) and Rattlesnake County (`county_rules.Round`) cases to the rule tests. | claude | 2026-12-28 | `Tests/test_rules.py` | Cover silent run, hot getaway, time out, and storm elimination at 10/30/60 fps. |
 
 ## Done
 
