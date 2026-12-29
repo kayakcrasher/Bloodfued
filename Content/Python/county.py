@@ -50,11 +50,13 @@ def play():
     if game.t<45:msg=f'Closes in {45-int(game.t)}s'
     if 125<=game.t<140 and not outside:msg=f'Final in {140-int(game.t)}s'
     S.print_string(w,f'{site(x,y)}  |  {game.alive} alive  |  {msg}  |  Ring {game.radius/100:.0f} m  |  Storm HP {game.hp["you"]:.0f}',True,False,red if outside else gold,.5,'County')
-    def edge(i):return V(game.radius*cos(tau*i/64),game.radius*sin(tau*i/64),80)
-    for i in range(64):
-        a=edge(i)
-        S.draw_debug_line(w,a,edge(i+1),red,0,16)
-        if i%2==0:S.draw_debug_line(w,a,V(a.x,a.y,580),red,0,6)
+    # Refresh the ring at 10 Hz while keeping movement and damage per frame.
+    if now>=state.get('next_ring',0):
+        state['next_ring']=now+.1
+        ring=[V(game.radius*cos(tau*i/64),game.radius*sin(tau*i/64),80) for i in range(64)]
+        for i,a in enumerate(ring):
+            S.draw_debug_line(w,a,ring[(i+1)%64],red,.14,16)
+            if i%2==0:S.draw_debug_line(w,a,V(a.x,a.y,580),red,.14,6)
     if outside:S.draw_debug_line(w,V(x,y,40),V(0,0,40),gold,0,9)
     if getattr(u,'_county_test',None):u._county_test(p,game)
 def tick(dt):
